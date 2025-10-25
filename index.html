@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti Ruth perez 🥰💗</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="poema-container">
+            <h1> Ruth Perez🥰💗</h1>
+        <div class="versos">
+            <p> 🌹En tus ojos hallé refugio,<br>
+            no por amor que quema y arde,<br>
+            sino por esa luz que abriga<br>
+            cuando el mundo se hace tarde.💌</p>
+        </div>
+        <!-- imagen añadida dentro del contenedor del poema -->
+        <figure class="imagen-figure">
+            <img src="poema romantico de amor.jpg" alt="Rosa decorativa" class="imagen-poema">
+        </figure>
+    </main>
+    
+            <!-- Reproductor de música mágico -->
+    <audio id="bg-music" crossorigin="anonymous" preload="none" playsinline loop>
+        <source src="musica de amor por la cancion .mp3" type="audio/mpeg">
+        <!-- Agregar formatos alternativos si los tienes -->
+        <!-- <source src="poemas de amor convertido en cancion.ogg" type="audio/ogg"> -->
+    </audio>
+    <button id="music-btn" aria-label="Reproducir música">🎵</button>
+    <div id="audio-message" style="display: none; text-align: center; margin-top: 10px; color: #666;">
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-btn');
+            const audioMessage = document.getElementById('audio-message');
+            let isReady = false;
+            
+            // Mensaje específico para iOS
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIOS) {
+                audioMessage.style.display = 'block';
+            }
+
+            // Precarga del audio para iOS
+            if (isIOS) {
+                music.preload = 'metadata';
+            }
+
+            // Manejar errores de carga del audio
+            music.addEventListener('error', function(e) {
+                console.error('Error al cargar el audio:', e);
+                btn.textContent = '❌';
+                btn.style.backgroundColor = '#ff6b6b';
+                audioMessage.textContent = 'No se pudo cargar la música. Por favor, intenta de nuevo.';
+                audioMessage.style.display = 'block';
+                btn.disabled = true;
+            });
+
+            // Cuando el audio está listo
+            music.addEventListener('canplaythrough', function() {
+                isReady = true;
+                btn.disabled = false;
+                if (isIOS) {
+                    audioMessage.textContent = "¡Listo! Toca el botón 🎵 para reproducir";
+                }
+            });
+
+            btn.addEventListener('click', async () => {
+                try {
+                    if (music.paused) {
+                        // Intentar reproducir con manejo específico para iOS
+                        try {
+                            await music.play();
+                            btn.textContent = '⏸️';
+                            btn.setAttribute('aria-label', 'Pausar música');
+                            btn.classList.add('active');
+                            audioMessage.style.display = 'none';
+                        } catch (playError) {
+                            console.error('Error al reproducir:', playError);
+                            if (isIOS) {
+                                audioMessage.textContent = "Por favor, asegúrate de que tu iPhone no esté en modo silencio";
+                                audioMessage.style.display = 'block';
+                            }
+                        }
+                    } else {
+                        music.pause();
+                        btn.textContent = '🎵';
+                        btn.setAttribute('aria-label', 'Reproducir música');
+                        btn.classList.remove('active');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    audioMessage.textContent = "Ocurrió un error al reproducir la música";
+                    audioMessage.style.display = 'block';
+                }
+            });
+        });
+            </script>
+</body>
+</html>
